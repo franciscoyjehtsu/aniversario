@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Francisco & Jehtsumar - Feliz Aniversario</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffeef2 0%, #ffd1dc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #4a4a4a;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+        }
+        
+        /* Estilos del Carrusel de Fotos */
+        .slider-container {
+            width: 100%;
+            height: 320px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        .slider {
+            display: flex;
+            width: 200%;
+            height: 100%;
+            transition: transform 0.8s ease-in-out;
+        }
+        .slider img {
+            width: 50%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        .family-tag {
+            font-size: 0.9rem;
+            color: #a3a3a3;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .message {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #5a5a5a;
+            font-style: italic;
+        }
+        .counter-box {
+            background: #fff0f3;
+            border: 2px dashed #ffb3c1;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        .counter-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ff4d6d;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .days {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #c9184a;
+        }
+        .footer-heart {
+            color: #ff4d6d;
+            font-size: 1.5rem;
+            margin-top: 15px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- Carrusel con las dos fotos de WhatsApp -->
+        <div class="slider-container">
+            <div class="slider" id="carrusel">
+                <img src="WhatsApp Image 2026-05-25 at 11.18.00 AM.jpeg" alt="Francisco y Jehtsumar 1">
+                <img src="WhatsApp Image 2026-05-25 at 11.18.28 AM.jpeg" alt="Francisco y Jehtsumar 2">
+            </div>
+        </div>
+
+        <!-- Encabezado Personalizado -->
+        <h1>Francisco & Jehtsumar</h1>
+        <div class="family-tag">La familia Peraza - Nolazco</div>
+
+        <!-- Tu Mensaje Especial -->
+        <p class="message">
+            "Feliz aniversario mi amor, hoy se cumple otro mes a tu lado lleno de cosas bonitas y un amor sempiterno que es infinito. Gracias por tanto amor y ser lo más bonito que me ha pasado."
+        </p>
+
+        <!-- Contador Automático -->
+        <div class="counter-box">
+            <div class="counter-title">Llevamos escribiendo nuestra historia</div>
+            <div class="days" id="contador-dias">0 días</div>
+        </div>
+
+        <div class="footer-heart">❤</div>
+    </div>
+
+    <script>
+        // Fecha de inicio: 26 de Julio de 2025
+        const fechaInicio = new Date("2025-07-26T00:00:00"); 
+
+        function actualizarContador() {
+            const hoy = new Date();
+            const diferenciaMs = hoy - fechaInicio;
+            const diasPasados = Math.floor(diferenciaMs / (1000 * 60 * 60 * 24));
+            document.getElementById("contador-dias").innerText = diasPasados + " días";
+        }
+
+        // Ejecutar el contador al cargar
+        actualizarContador();
+
+        // Lógica automática para alternar las dos fotos cada 3.5 segundos
+        const carrusel = document.getElementById("carrusel");
+        let mostradoFoto1 = true;
+
+        setInterval(() => {
+            if (mostradoFoto1) {
+                carrusel.style.transform = "translateX(-50%)";
+            } else {
+                carrusel.style.transform = "translateX(0%)";
+            }
+            mostradoFoto1 = !mostradoFoto1;
+        }, 3500);
+    </script>
+</body>
+</html>
